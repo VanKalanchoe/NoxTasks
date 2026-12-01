@@ -105,3 +105,9 @@ scripts\setup_build.bat --msvc
 | `NOXTASKS_BUILD_EXAMPLES` | `ON` | Build standalone `TasksDemo` executable |
 | `NOXTASKS_BUILD_TESTS` | `ON` | Build standalone `NoxTasksTest` test suite |
 | `TASKFLOW_INCLUDE_DIR` | `vendors/taskflow` | Path to the `taskflow` header-only repository |
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
