@@ -22,8 +22,10 @@ option(NOXTASKS_BUILD_TESTS    "Build standalone NoxTasks test suite (NoxTasksTe
 set(TASKFLOW_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vendors/taskflow" CACHE PATH "Path to Taskflow root directory")
 
 if(NOT EXISTS "${TASKFLOW_INCLUDE_DIR}/taskflow/taskflow.hpp")
-    message(FATAL_ERROR "taskflow not found at '${TASKFLOW_INCLUDE_DIR}'. Run scripts/install_dependencies.bat first.")
+    message(FATAL_ERROR "taskflow not found at '${TASKFLOW_INCLUDE_DIR}'. Run scripts/install_dependencies.bat (Windows) or scripts/install_dependencies.sh (macOS) first.")
 endif()
+
+find_package(Threads REQUIRED)
 
 # -----------------------------------------------------------------------------
 # Core NoxTasks Static Library
@@ -51,6 +53,7 @@ target_include_directories(NoxTasks SYSTEM PRIVATE
     "${TASKFLOW_INCLUDE_DIR}"
 )
 target_compile_features(NoxTasks PUBLIC cxx_std_20)
+target_link_libraries(NoxTasks PUBLIC Threads::Threads)
 target_compile_definitions(NoxTasks
     PRIVATE
         $<$<BOOL:${WIN32}>:NOMINMAX>
